@@ -199,6 +199,7 @@ fun BrutalChip(
     modifier: Modifier = Modifier,
     selected: Boolean = false,
     monospace: Boolean = false,
+    fillWidth: Boolean = false,
     selectedColor: Color = BrutalColors.Ink,
     selectedContentColor: Color = Color.White
 ) {
@@ -211,6 +212,7 @@ fun BrutalChip(
     ) {
         Box(
             modifier = Modifier
+                .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier)
                 .then(if (shadow > 0.dp) Modifier.brutalShadow(shadow) else Modifier)
                 .background(bg)
                 .border(BrutalDimens.BorderWidth, BrutalColors.Ink)

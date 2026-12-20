@@ -439,7 +439,7 @@ class BankMirrorViewModel(application: Application) : AndroidViewModel(applicati
         }
         viewModelScope.launch {
             val extraction = withContext(Dispatchers.IO) {
-                KfsPdfParser.extractTextFromPdfUri(getApplication(), uri)
+                KfsPdfParser.extractTextFromPdfUri(getApplication<Application>(), uri)
             }
             extraction.onSuccess { extractedText ->
                 _uiState.update { state ->

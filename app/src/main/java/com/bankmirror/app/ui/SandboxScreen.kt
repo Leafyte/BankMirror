@@ -34,6 +34,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -443,6 +444,7 @@ private fun CreditCardMadScenarioCard(
                 text = "Pay Total Due (₹20,000)",
                 onClick = { onToggleMode(true) },
                 selected = state.madPayTotalDueSelected,
+                fillWidth = true,
                 selectedColor = BrutalColors.Safe,
                 modifier = Modifier.weight(1f)
             )
@@ -450,6 +452,7 @@ private fun CreditCardMadScenarioCard(
                 text = "Pay Minimum Due (5%)",
                 onClick = { onToggleMode(false) },
                 selected = !state.madPayTotalDueSelected,
+                fillWidth = true,
                 selectedColor = BrutalColors.Trap,
                 modifier = Modifier.weight(1f)
             )
@@ -621,18 +624,20 @@ private fun PreCheckedAddOnScenarioCard(
     onToggleInsurance: (Boolean) -> Unit,
     onSubmit: () -> Unit
 ) {
-    val audit = FinanceEngine.auditKfsOffer(
-        FinanceEngine.KfsLoanInput(
-            principal = BigDecimal("50000"),
-            tenureMonths = 12,
-            claimedRatePercent = BigDecimal("16.0"),
-            processingFee = BigDecimal("1000"),
-            insuranceAddOn = if (insuranceChecked) BigDecimal("4200") else BigDecimal.ZERO,
-            prepaymentPenaltyPercent = BigDecimal("3.0"),
-            coolingOffDays = 3,
-            lenderName = "FastCash NBFC"
+    val audit = remember(insuranceChecked) {
+        FinanceEngine.auditKfsOffer(
+            FinanceEngine.KfsLoanInput(
+                principal = BigDecimal("50000"),
+                tenureMonths = 12,
+                claimedRatePercent = BigDecimal("16.0"),
+                processingFee = BigDecimal("1000"),
+                insuranceAddOn = if (insuranceChecked) BigDecimal("4200") else BigDecimal.ZERO,
+                prepaymentPenaltyPercent = BigDecimal("3.0"),
+                coolingOffDays = 3,
+                lenderName = "FastCash NBFC"
+            )
         )
-    )
+    }
 
     BrutalCard {
         ScenarioHeader(meta, outcome)

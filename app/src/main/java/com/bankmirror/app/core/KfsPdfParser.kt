@@ -44,7 +44,7 @@ object KfsPdfParser {
         """(?i)(?:processing\s+fee|origination\s+fee|upfront\s+fee)\s*[:=-]?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)"""
     )
     private val insuranceRegex = Regex(
-        """(?i)(?:insurance(?:\s+charges?|\s+premium)?|credit\s+shield|add[\s-]*on\s+charges?|protection\s+plan)\s*[:=-]?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)"""
+        """(?i)(?:credit\s+shield(?:\s+(?:insurance|plan|cover))?|insurance(?:\s+charges?|\s+premium)?|add[\s-]*on\s+charges?|protection\s+plan)\s*[:=-]?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)"""
     )
     private val prepaymentRegex = Regex(
         """(?i)(?:prepayment|foreclosure)(?:\s+penalty|\s+charges?)?\s*[:=-]?\s*(\d{1,2}(?:\.\d{1,2})?)\s*%"""
