@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.BankMirror" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#F4F4F0</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F4F4F0</item>
+    </style>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">BankMirror</string>
+    <string name="share_decode_label">Decode with BankMirror</string>
+</resources>
